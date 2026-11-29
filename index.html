@@ -26,6 +26,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Poppins_900Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/start.css">
 <script>if(!/[?&]still/.test(location.search))document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -33,9 +34,8 @@
     <div class="innen">
       <a class="wordmark" href="index.html" aria-label="STUDATE Startseite">stu<em>date</em></a>
       <nav class="links" aria-label="Seite">
-        <a class="nur-breit" href="#app">Die App</a>
-        <a class="nur-breit" href="#modi">Drei Modi</a>
-        <a class="nur-breit" href="#echt">Echte Studis</a>
+        <a class="nur-breit" href="#modi">Die App</a>
+        <a class="nur-breit" href="#echt">Sicherheit</a>
         <a class="nur-breit" href="#fragen">Fragen</a>
         <a class="knopf klein" href="https://apps.apple.com/de/app/id6790204175" rel="noopener">
           <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
@@ -46,190 +46,187 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="korn"></div>
-      <div class="wrap innen">
-        <div>
-          <p class="auge">Die App für Studis</p>
-          <h1>Dein Campus. <span class="block">Deine Leute.</span></h1>
-          <p class="lede">STUDATE verbindet dich mit Studis an deiner Hochschule: zum zusammen Lernen,
-            zum Ausgehen oder einfach für neue Freundschaften. <b>Du entscheidest, wofür du offen bist.</b></p>
-          <div class="cta">
-            <a class="knopf" href="https://apps.apple.com/de/app/id6790204175" rel="noopener">
-              <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-              Im App Store laden
-            </a>
-            <small>Kostenlos laden · für iPhone</small>
-          </div>
-        </div>
-        <div class="trio" aria-hidden="true">
-          <div class="tel links-tel"><img src="assets/app/meet.jpg" width="600" height="1304" alt=""></div>
-          <div class="tel rechts-tel"><img src="assets/app/mensa.jpg" width="600" height="1304" alt=""></div>
-          <div class="tel mitte"><img src="assets/app/stapel.jpg" width="600" height="1304" alt=""></div>
-          <div class="chip" style="left:-3%;top:58%;transform:rotate(-4deg)"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Studi-Haken</b><span>per Studiennachweis geprüft</span></div></div>
-          <div class="chip dunkel" style="right:-1%;top:17%;transform:rotate(3deg)"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg></i><div><b>Ein Ping reicht</b><span>und ihr lernt euch kennen</span></div></div>
+    <!-- Start: Menschen zuerst. Eine langsam laufende Fotowand, darüber ein Satz, der neugierig macht -->
+    <section class="buehne" aria-labelledby="t-start">
+      <div class="wand" aria-hidden="true"><div class="spalte s0"><div class="zug"><img src="assets/leute/mara.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/jonas.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/hanna.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/lea.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/kenji.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/mara.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/jonas.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/hanna.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/lea.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/kenji.jpg" width="480" height="640" alt="" loading="eager"></div></div><div class="spalte s1"><div class="zug"><img src="assets/leute/sophie.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/jamal.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/mia.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/aylin.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/amelie.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/sophie.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/jamal.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/mia.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/aylin.jpg" width="480" height="640" alt="" loading="eager"><img src="assets/leute/amelie.jpg" width="480" height="640" alt="" loading="eager"></div></div><div class="spalte s2"><div class="zug"><img src="assets/leute/kenji-2.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/mara-cafe.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/lea.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/jonas.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/sophie.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/kenji-2.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/mara-cafe.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/lea.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/jonas.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/sophie.jpg" width="480" height="640" alt="" loading="lazy"></div></div><div class="spalte s3"><div class="zug"><img src="assets/leute/amelie.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/hanna.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/aylin.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/mara.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/jamal.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/amelie.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/hanna.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/aylin.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/mara.jpg" width="480" height="640" alt="" loading="lazy"><img src="assets/leute/jamal.jpg" width="480" height="640" alt="" loading="lazy"></div></div></div>
+      <div class="schleier" aria-hidden="true"></div>
+      <div class="buehne-text wrap">
+        <p class="auge">Die App für Studis</p>
+        <h1 id="t-start">Es fängt mit einem <span class="block">Ping</span> an.</h1>
+        <p class="lede">Irgendwer an deiner Uni lernt für dieselbe Klausur, trinkt denselben Kaffee und will heute Abend raus.</p>
+        <div class="cta">
+          <a class="knopf" href="https://apps.apple.com/de/app/id6790204175" rel="noopener">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Im App Store laden
+          </a>
+          <a class="weiter" href="#modi">Finde heraus, wer <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="band-lauf" aria-hidden="true">
-        <div class="spur">
-          <span>stulearn</span><span>stumeet</span><span>stufriends</span><span>Von Studis, für Studis</span><span>Nur echte Studis</span>
-          <span>stulearn</span><span>stumeet</span><span>stufriends</span><span>Von Studis, für Studis</span><span>Nur echte Studis</span>
-          <span>stulearn</span><span>stumeet</span><span>stufriends</span><span>Von Studis, für Studis</span><span>Nur echte Studis</span>
-          <span>stulearn</span><span>stumeet</span><span>stufriends</span><span>Von Studis, für Studis</span><span>Nur echte Studis</span>
+      <div class="buehne-fuss wrap">
+        <small>Beispielbilder, teils KI-generiert. Keine echten Nutzerprofile.</small>
+        <button class="pause" type="button" aria-pressed="false">Bewegung anhalten</button>
+      </div>
+    </section>
+
+    <!-- Fakten als schmales Band: nur, was stimmt -->
+    <section class="fakten-band" aria-label="STUDATE in Zahlen">
+      <div class="wrap fakten">
+        <div class="fakt"><b>200+</b><span>Hochschulen in Deutschland</span></div>
+        <div class="fakt"><b>9</b><span>Sprachen in der App</span></div>
+        <div class="fakt"><b>Minuten</b><span>bis deine Studi-Karte steht</span></div>
+        <div class="fakt"><b>0&nbsp;€</b><span>zum Laden und Loslegen</span></div>
+      </div>
+    </section>
+
+    <!-- Drei Modi mit Gesichtern statt Funktionen -->
+    <section class="hell-teil" id="modi" aria-labelledby="t-modi">
+      <div class="wrap">
+        <div class="kopfzeile zeig">
+          <p class="auge">Du entscheidest, wofür du offen bist</p>
+          <h2 id="t-modi">Ein Profil. <span class="block">Drei Modi.</span></h2>
+        </div>
+        <div class="kacheln">
+          <div class="kachel zeig">
+            <img src="assets/leute/jamal.jpg" width="480" height="640" alt="" loading="lazy">
+            <span class="kachel-text"><b>stu<em>learn</em></b><span>Finde Leute, die denselben Schein brauchen.</span></span>
+          </div>
+          <div class="kachel zeig">
+            <img src="assets/leute/mara-cafe.jpg" width="480" height="640" alt="" loading="lazy">
+            <span class="kachel-text"><b>stu<em class="lime">meet</em></b><span>Mensa, Party, Lerngruppe: spontan statt nie.</span></span>
+          </div>
+          <div class="kachel zeig">
+            <img src="assets/leute/hanna.jpg" width="480" height="640" alt="" loading="lazy">
+            <span class="kachel-text"><b>stu<em class="weiss">friends</em></b><span>Neu in der Stadt? Hier fängt’s an.</span></span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="teil wrap" id="app" aria-label="Die App">
-      <div class="kopfzeile zeig">
-        <p class="auge">Ein Blick in die App</p>
-        <h2>Alles, was dein <span class="block">Studileben</span> braucht.</h2>
-      </div>
+    <!-- Ein Satz, der hängen bleibt -->
+    <section class="zitat wrap zeig">
+      <p class="zitat-satz">Die besten Leute aus dem Studium triffst du nicht im Hörsaal. <span class="block">Sondern danach.</span></p>
+    </section>
 
-      <article class="panel pink zeig">
+    <section class="teil wrap app-teil">
+      <article class="panel rosa zeig" id="lernen" aria-labelledby="t-stapel">
         <div class="text">
           <p class="auge">Stapel</p>
-          <h2>Lernpartner aus <span class="block">deinem Fach.</span></h2>
-          <p>Gleiche Klausuren, gleiche Leute. Du siehst Studis von deiner Hochschule und aus deinem Studiengang.
-            Wen du kennenlernen willst, bekommt einen Ping.</p>
-          <ul>
-            <li>Profile mit Hochschule, Studiengang und Semester</li>
-            <li>Studi-Haken für alle mit geprüftem Studiennachweis</li>
-            <li>Ein Ping statt endlosem Hin und Her</li>
-          </ul>
+          <h2 id="t-stapel">Lernpartner aus <span class="block">deinem Fach.</span></h2>
+          <p>Gleiche Klausur, gleiche Panik. Im Stapel findest du, wer an deiner Uni dasselbe studiert.</p>
         </div>
         <div class="telwrap">
           <div class="tel"><img src="assets/app/stapel.jpg" width="600" height="1304" loading="lazy" alt="Der Stapel in STUDATE: Profilkarte mit Hochschule, Studiengang und Semester"></div>
-          <div class="chip dunkel" style="right:-6px;bottom:15%;transform:rotate(3deg)"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg></i><div><b>Ein Ping reicht</b><span>kein Druck, kein Ghosting-Spiel</span></div></div>
+          <div class="chip dunkel" aria-hidden="true" style="right:-6px;bottom:15%;transform:rotate(3deg)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg></i><div><b>Ein Ping reicht</b><span>statt Smalltalk-Marathon</span></div></div>
         </div>
       </article>
 
-      <article class="panel dunkel dreh zeig">
+      <article class="panel dunkel dreh zeig" id="meet" aria-labelledby="t-meet">
         <div class="text">
           <p class="auge">Meet</p>
-          <h2>Wo diese Woche <span class="block">was geht.</span></h2>
-          <p>Bars, Kneipen, Clubs und Biergärten rund um deine Uni auf einer Karte. Daumen hoch oder runter,
-            und du siehst, wo diese Woche am meisten los ist.</p>
-          <ul>
-            <li>Rangliste der Woche für deine Stadt</li>
-            <li>Abstimmen mit einem Tipp</li>
-            <li>Jede Woche geht es von vorn los</li>
-          </ul>
+          <h2 id="t-meet">Wo diese Woche <span class="block">was geht.</span></h2>
+          <p>Bars, Kneipen und Clubs rund um deine Uni. Stimm ab, wo der Hype ist, und sieh, welche Orte diese Woche bei Studis vorne liegen.</p>
         </div>
         <div class="telwrap">
-          <div class="tel"><img src="assets/app/meet.jpg" width="600" height="1304" loading="lazy" alt="Meet in STUDATE: Karte mit Bars und Clubs und der Rangliste der Woche"></div>
-          <div class="chip" style="left:-6px;top:30%;transform:rotate(-4deg)"><i><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></i><div><b>Platz 1 diese Woche</b><span>da ist der Hype</span></div></div>
+          <div class="tel"><img src="assets/app/meet.jpg" width="600" height="1304" loading="lazy" alt="Meet in STUDATE: Karte mit Bars, Kneipen und Clubs rund um die Uni"></div>
+          <div class="chip" aria-hidden="true" style="left:-14px;top:56%;transform:rotate(-3deg)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Platz 1 diese Woche</b><span>per Daumen gewählt</span></div></div>
         </div>
       </article>
 
-      <article class="panel rosa zeig">
+      <article class="panel beige zeig" id="mensa" aria-labelledby="t-mensa">
         <div class="text">
           <p class="auge">Mensa</p>
-          <h2>Wer will dich <span class="block">kennenlernen?</span></h2>
-          <p>In der Mensa landet jeden Tag frisch auf deinem Tablett, wem du gefällst.
-            Ping zurück und ihr seid connected.</p>
-          <ul>
-            <li>Jeden Tag ein neues Tablett</li>
-            <li>Du entscheidest, wen du aufdeckst</li>
-          </ul>
+          <h2 id="t-mensa">Wer hat dich <span class="block">gepingt?</span></h2>
+          <p>Wer dich anpingt, landet auf deinem Tablett. Mit studate∞ deckst du auf, wer es ist.</p>
         </div>
         <div class="telwrap">
           <div class="tel"><img src="assets/app/mensa.jpg" width="600" height="1304" loading="lazy" alt="Die Mensa in STUDATE: Heute auf deinem Tablett, drei Leute wollen dich kennenlernen"></div>
-          <div class="chip dunkel gelb" style="left:-10px;top:52%;transform:rotate(-3deg)"><i><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg></i><div><b>3 Leute warten</b><span>tipp zum Aufdecken</span></div></div>
-          <div class="chip pink" style="right:-10px;bottom:13%;transform:rotate(3deg)"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9"/></svg></i><div><b>Ping zurück</b><span>und ihr seid connected</span></div></div>
+          <div class="chip dunkel gelb" aria-hidden="true" style="left:-10px;top:52%;transform:rotate(-3deg)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>3 Leute warten</b><span>mit studate∞ aufdecken</span></div></div>
         </div>
       </article>
 
-      <article class="panel dunkel dreh zeig">
+      <article class="panel pink dreh zeig" aria-labelledby="t-connect">
         <div class="text">
-          <p class="auge">Chats</p>
-          <h2>Ein Ping. <span class="block">Connected!</span></h2>
-          <p>Wenn ihr euch beide kennenlernen wollt, schreibt ihr einfach los. Für die Lerngruppe,
-            den Kaffee nach der Vorlesung oder den Abend in der Stadt.</p>
+          <p class="auge">Connected</p>
+          <h2 id="t-connect">Ihr habt beide Lust? <span class="block">Dann los.</span></h2>
+          <p>Pingt ihr euch gegenseitig, seid ihr connected und schreibt einfach los.</p>
         </div>
         <div class="telwrap">
           <div class="tel"><img src="assets/app/connected.jpg" width="600" height="1304" loading="lazy" alt="Connected in STUDATE: Das Logo wird zu euren beiden Namen, dann schreibt ihr einfach los"></div>
-          <div class="blase a" style="left:-18px;top:51%;transform:rotate(-3deg)">Sehr gern Kaffee! Diese Woche irgendwann?</div>
-          <div class="blase b" style="right:-18px;top:63%;transform:rotate(2deg)">Donnerstag nach Statistik?</div>
+          <div class="blase a" aria-hidden="true" style="left:-18px;top:51%;transform:rotate(-3deg)">Sehr gern Kaffee! Diese Woche irgendwann?</div>
+          <div class="blase b" aria-hidden="true" style="right:-18px;top:63%;transform:rotate(2deg)">Donnerstag nach Statistik?</div>
         </div>
       </article>
+      <div class="zwischen-cta zeig"><a class="knopf" href="https://apps.apple.com/de/app/id6790204175" rel="noopener">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Im App Store laden
+          </a></div>
     </section>
 
-    <section class="teil wrap" id="modi" aria-label="Drei Modi">
-      <div class="kopfzeile zeig">
-        <p class="auge">Du entscheidest, wofür du offen bist</p>
-        <h2>Ein Profil. <span class="block">Drei Modi.</span></h2>
-      </div>
-      <div class="modi">
-        <div class="modus eins zeig"><h3>stu<em>learn</em></h3>
-          <p>Lernpartner aus deinem Studiengang. Zusammen durch die Klausurenphase statt allein in der Bib.</p></div>
-        <div class="modus zwei zeig"><h3>stu<em>meet</em></h3>
-          <p>Kaffee, Mensa, Feierabend. Sieh auf der Karte, wo diese Woche was los ist.</p></div>
-        <div class="modus drei zeig"><h3>stu<em>friends</em></h3>
-          <p>Neu in der Stadt oder einfach Lust auf neue Leute. Finde deine Crew am Campus.</p></div>
-      </div>
-    </section>
-
-    <section class="teil wrap" id="echt" aria-label="Echte Studis">
-      <article class="panel pink zeig" style="margin:0">
-        <div class="text">
-          <p class="auge">Sicherheit</p>
-          <h2>Nur <span class="block">echte</span> Studis.</h2>
-          <p>Keine Fakes, keine Bots. Und deine Daten behandeln wir so, wie wir es selbst erwarten würden.</p>
-          <div class="punkte">
-            <div class="punkt"><b>Studi-Haken</b><span>Mit deinem Studiennachweis bekommt dein Profil den Haken. So sieht jeder, dass du wirklich studierst.</span></div>
-            <div class="punkt"><b>Fotos geprüft</b><span>Jedes Profilfoto wird automatisch geprüft. Profile lassen sich melden und blockieren.</span></div>
-            <div class="punkt"><b>Privatsphäre zuerst</b><span>Dein genauer Standort wird nie gespeichert. Entfernungen rechnen wir von Uni zu Uni.</span></div>
-            <div class="punkt"><b>Daten in der EU</b><span>Profile, Chats und Fotos liegen auf Servern in Frankfurt. Keine Werbe-Tracker, keine Datenbroker.</span></div>
+    <!-- Sicherheit als Vertrauen, nicht als AGB -->
+    <section class="hell-teil" id="echt" aria-labelledby="t-echt">
+      <div class="wrap sicher">
+        <div class="sicher-text">
+          <div class="kopfzeile zeig">
+            <p class="auge">Sicherheit zuerst</p>
+            <h2 id="t-echt">Echte Studis erkennst du <span class="block">am Haken.</span></h2>
+          </div>
+          <div class="zeilen">
+            <div class="zeile zeig"><b>Studi-Haken</b><p>Mit dem Studiennachweis deiner Hochschule zeigt dein Profil, dass du wirklich studierst.</p></div>
+            <div class="zeile zeig"><b>Fotos geprüft</b><p>Jedes Profilfoto prüfen wir automatisch. Fake- und KI-Profile, die wir finden oder die uns gemeldet werden, sperren wir.</p></div>
+            <div class="zeile zeig"><b>Melden und blockieren</b><p>In jedem Profil und jedem Chat, mit einem Tipp. Unsere Moderation prüft jede Meldung.</p></div>
+            <div class="zeile zeig"><b>Sparsam mit deinen Daten</b><p>Dein genauer Standort wird nie gespeichert. Profile, Chats und Fotos liegen auf Servern in Frankfurt. Keine Werbe-Tracker, kein Datenverkauf.</p></div>
           </div>
         </div>
-        <div class="telwrap nur-breit">
+        <div class="telwrap nur-breit zeig">
           <div class="tel"><img src="assets/app/karte.jpg" width="600" height="1304" loading="lazy" alt="Die Studi-Karte in STUDATE mit Name, Hochschule und Studiengang"></div>
-          <div class="chip" style="right:-8px;top:13%;transform:rotate(3deg)"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Fotos geprüft</b><span>keine Fakes, keine Bots</span></div></div>
+          <div class="chip" aria-hidden="true" style="right:-8px;top:13%;transform:rotate(3deg)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b>Fotos geprüft</b><span>automatische Fotoprüfung</span></div></div>
         </div>
-      </article>
-    </section>
-
-    <section class="teil wrap" aria-label="So geht es los">
-      <div class="kopfzeile zeig">
-        <p class="auge">So geht es los</p>
-        <h2>In zwei Minuten <span class="block">drin.</span></h2>
-      </div>
-      <div class="schritte">
-        <div class="schritt zeig"><h3>Studi-Karte anlegen</h3><p>Name, Hochschule, Studiengang und zwei Fotos. Mehr braucht es nicht.</p></div>
-        <div class="schritt zeig"><h3>Pingen</h3><p>Zeig mit einem Ping, wen du kennenlernen willst. Ganz ohne ersten Spruch.</p></div>
-        <div class="schritt zeig"><h3>Connected</h3><p>Wollt ihr beide, seid ihr connected und könnt direkt schreiben.</p></div>
       </div>
     </section>
 
-    <section class="teil wrap" id="fragen" aria-label="Häufige Fragen">
-      <div class="kopfzeile zeig">
-        <p class="auge">Kurz gefragt</p>
-        <h2>Noch <span class="block">Fragen?</span></h2>
-      </div>
-      <div class="fragen zeig">
-        <details><summary>Was kostet STUDATE?</summary>
-          <p>Laden und loslegen ist kostenlos. Wer mehr will, findet in der App das Abo studate∞.</p></details>
-        <details><summary>Brauche ich einen Studiennachweis?</summary>
-          <p>Zum Start nicht. Mit deinem Studiennachweis bekommt dein Profil aber den Studi-Haken, und andere sehen, dass du wirklich studierst.</p></details>
-        <details><summary>Für welche Geräte gibt es die App?</summary>
-          <p>STUDATE gibt es aktuell für das iPhone im App Store.</p></details>
-        <details><summary>Wer steckt dahinter?</summary>
-          <p>STUDATE ist von Studis für Studis gebaut. Fragen, Ideen oder Probleme? Schreib uns an
-            <a href="mailto:studate616@gmail.com">studate616@gmail.com</a>.</p></details>
+    <section class="hell-teil rosa-teil" id="fragen" aria-labelledby="t-fragen">
+      <div class="wrap">
+        <div class="kopfzeile zeig">
+          <p class="auge">Kurz gefragt</p>
+          <h2 id="t-fragen">Fragen? Jeder hat <span class="block">mindestens eine.</span></h2>
+        </div>
+        <div class="fragen zeig">
+          <details><summary>Was kostet STUDATE?</summary>
+            <p>Laden und loslegen ist kostenlos. Mit dem Abo studate∞ siehst du in der Mensa, wer dich gepingt hat, und pingst ohne Tageslimit.</p></details>
+          <details><summary>Ist das eine Dating-App?</summary>
+            <p>Nein. STUDATE ist für alles, was zum Studium gehört: Lernpartner, Leute für Kaffee und Mensa, und Freunde für den Abend. Wofür du offen bist, entscheidest du selbst.</p></details>
+          <details><summary>Brauche ich einen Studiennachweis?</summary>
+            <p>Zum Start nicht. Mit dem Studiennachweis deiner deutschen Hochschule bekommt dein Profil aber den Studi-Haken, und andere sehen, dass du wirklich studierst.</p></details>
+          <details><summary>Für welche Geräte gibt es die App?</summary>
+            <p>STUDATE gibt es aktuell für das iPhone im App Store.</p></details>
+          <details><summary>Wer steckt dahinter?</summary>
+            <p>STUDATE ist von Studis für Studis gebaut. Fragen, Ideen oder Probleme? Schreib uns an
+              <a href="mailto:studate616@gmail.com">studate616@gmail.com</a>.</p></details>
+        </div>
       </div>
     </section>
 
-    <section class="teil wrap" aria-label="App laden">
-      <div class="schluss zeig">
-        <div class="korn"></div>
-        <h2>Deine Leute <span class="block">warten schon.</span></h2>
-        <p>Lad dir STUDATE und finde heraus, wer an deiner Hochschule unterwegs ist.</p>
-        <a class="knopf dunkel" href="https://apps.apple.com/de/app/id6790204175" rel="noopener">
-          <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-          Im App Store laden
-        </a>
-        <small>Kostenlos laden · für iPhone</small>
+    <!-- Schluss: greift den Einstieg auf, nur noch laden -->
+    <section class="finale" aria-labelledby="t-finale">
+      <div class="wrap finale-innen zeig">
+        <div>
+          <h2 id="t-finale">Du hast genug gelesen. <span class="block">Finde heraus, wer.</span></h2>
+          <a class="knopf dunkel" href="https://apps.apple.com/de/app/id6790204175" rel="noopener">
+            <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Im App Store laden
+          </a>
+          <small>Kostenlos laden · für iPhone</small>
+        </div>
+        <div class="qr nur-breit">
+            <img src="assets/app-store-qr.svg" width="150" height="150" alt="QR-Code zum App Store">
+            <span>Mit der iPhone-Kamera scannen</span>
+          </div>
+      </div>
+      <div class="band-lauf" aria-hidden="true">
+        <div class="spur">
+          <span>App laden</span><span>Studi-Karte anlegen</span><span>Ping senden</span><span>Connected</span><span>Losschreiben</span>
+          <span>App laden</span><span>Studi-Karte anlegen</span><span>Ping senden</span><span>Connected</span><span>Losschreiben</span>
+        </div>
       </div>
     </section>
   </main>
@@ -241,10 +238,16 @@
     <span class="sep">·</span><a href="datenschutz.html">Datenschutz</a>
     <span class="sep">·</span><a href="agb.html">AGB</a>
     <span class="sep">·</span><a href="mailto:studate616@gmail.com">studate616@gmail.com</a>
+    <span class="hinweis">Abgebildete Personen und Profile sind Beispiele, teils KI-generiert, keine echten Nutzerinnen und Nutzer.</span>
   </footer>
 
   <script>
     (function(){
+      // Bewegung anhalten (WCAG 2.2.2): merkt sich die Wahl, wenn der Speicher erreichbar ist
+      var h=document.documentElement,k=document.querySelector('.pause');
+      function setze(an){h.classList.toggle('angehalten',an);if(k){k.setAttribute('aria-pressed',an?'true':'false');k.textContent=an?'Bewegung fortsetzen':'Bewegung anhalten'}}
+      try{setze(localStorage.getItem('studate-still')==='1')}catch(e){}
+      if(k)k.addEventListener('click',function(){var an=!h.classList.contains('angehalten');setze(an);try{localStorage.setItem('studate-still',an?'1':'0')}catch(e){}});
       var teile=document.querySelectorAll('.zeig');
       if(!('IntersectionObserver' in window)){teile.forEach(function(e){e.classList.add('da')});return}
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});

@@ -1,0 +1,152 @@
+/* STUDATE Startseite, Stand 29.11.2026. Aufbau nach dem Prinzip „Menschen zuerst, ein Satz, eine Handlung“
+   (Inspiration tinder.com, Inhalt eigen). Hell und dunkel im Wechsel wie die Store-Folien v4. */
+:root{--beige:#F1ECE2;--beige-2:#E9E1D3;--leise-hell:#6E5D6B}
+
+/* Bühne: Fotowand über die ganze Höhe */
+.buehne{position:relative;min-height:min(92svh,980px);display:flex;align-items:flex-end;overflow:hidden;background:var(--plum)}
+.wand{position:absolute;inset:-4% -2% 0 34%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;transform:rotate(-4deg);transform-origin:70% 40%}
+.spalte{overflow:hidden;height:140%;margin-top:-20%}
+.zug{display:flex;flex-direction:column;gap:14px;padding-bottom:14px}
+.zug img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:26px}
+.schleier{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--plum) 0%,rgba(28,6,23,.96) 30%,rgba(28,6,23,.55) 52%,rgba(28,6,23,.15) 72%,rgba(28,6,23,.35) 100%),
+             linear-gradient(0deg,rgba(28,6,23,.9) 0%,transparent 32%)}
+.buehne-text{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:clamp(56px,10vh,110px)}
+.buehne h1{font-size:clamp(46px,7.2vw,104px);max-width:min(9.5em,52vw);margin:0 0 26px}
+.buehne .lede{max-width:27em}
+.weiter{font-weight:700;color:var(--text);text-decoration:none;font-size:17px;padding:12px 4px}
+.weiter span{display:inline-block;color:var(--pink)}
+.weiter:hover{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .s0 .zug,.s2 .zug{animation:hoch 70s linear infinite}
+  .s1 .zug,.s3 .zug{animation:runter 80s linear infinite}
+  @keyframes hoch{to{transform:translateY(-50%)}}
+  @keyframes runter{from{transform:translateY(-50%)}to{transform:none}}
+  .weiter span{animation:wipp 2.2s ease-in-out infinite}
+  @keyframes wipp{50%{transform:translateY(4px)}}
+}
+
+/* Helle Abschnitte über die volle Breite */
+.hell-teil{background:var(--beige);color:var(--plum);padding:110px 0;margin-top:0}
+.hell-teil .auge{color:var(--marker)}
+.hell-teil .kopfzeile p:not(.auge){color:var(--leise-hell)}
+.rosa-teil{background:radial-gradient(900px 600px at 90% 0%,#FFF6FA,transparent 70%),var(--pink-soft)}
+
+/* Drei Kacheln */
+.kacheln{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kachel{position:relative;display:block;border-radius:32px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4;
+  box-shadow:0 30px 70px rgba(28,6,23,.18);transition:transform .3s ease}
+
+.kachel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kachel::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,6,23,.92) 0%,rgba(28,6,23,.35) 45%,transparent 70%)}
+.kachel-text{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px 24px 26px;display:grid;gap:8px}
+.kachel-text b{font-family:var(--kopf);font-weight:900;font-size:34px;letter-spacing:-.045em;line-height:1}
+.kachel-text b em{font-style:normal;background:var(--pink);color:var(--plum);padding:0 8px 3px;border-radius:9px;display:inline-block;transform:rotate(-2.4deg);margin-left:2px}
+.kachel-text b em.lime{background:var(--lime)} .kachel-text b em.weiss{background:var(--pink-soft)}
+.kachel-text span{font-size:16px;line-height:1.45;color:rgba(249,233,236,.88)}
+.kachel-text i{font-style:normal;font-weight:700;font-size:15px;color:var(--pink)}
+
+/* Zitat */
+.zitat{padding:120px 24px 40px}
+.zitat-satz{max-width:1000px;font-family:var(--kopf);font-weight:900;letter-spacing:-.045em;line-height:1.08;font-size:clamp(34px,5.4vw,72px);margin:0 0 24px;text-wrap:balance}
+
+/* Beiges Panel */
+.panel.beige{background:radial-gradient(640px 520px at 80% 40%,#FFFFFF,transparent 72%),var(--beige);color:var(--plum)}
+.panel.beige .auge{color:var(--marker)}
+.panel.pink.dreh{background:radial-gradient(700px 520px at 18% 30%,#FA9CC9,transparent 70%),var(--pink)}
+
+/* Sicherheit in vier Zeilen */
+.sicher{display:grid;grid-template-columns:1fr auto;gap:40px clamp(30px,6vw,90px);align-items:center}
+.zeilen{display:grid;gap:0;border-top:1px solid rgba(28,6,23,.14)}
+.zeile{padding:20px 0;border-bottom:1px solid rgba(28,6,23,.14)}
+.zeile b{display:block;font-family:var(--kopf);font-weight:800;font-size:22px;letter-spacing:-.03em;margin:0 0 6px}
+.zeile p{margin:0;color:var(--leise-hell);font-size:16.5px;max-width:34em}
+
+/* Fakten */
+.fakten-band{background:var(--plum-2);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.fakten{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fakt{padding:26px 20px 26px 0}
+.fakt b{display:block;font-family:var(--kopf);font-weight:900;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.05em;line-height:1;color:var(--pink);margin:0 0 6px;white-space:nowrap}
+.fakt span{color:var(--text-leise);font-size:15px}
+
+/* Schluss */
+.finale{background:radial-gradient(700px 460px at 30% 0%,#FBA8D0,transparent 70%),var(--pink);color:var(--plum);padding:110px 0 0;overflow:hidden}
+.finale-innen{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.finale h2{font-size:clamp(42px,6.6vw,92px);margin:0 0 30px;max-width:11em}
+.finale .block{background:var(--plum);color:var(--pink)}
+.finale small{display:block;margin-top:14px;font-size:14px;opacity:.75}
+.qr{flex:none;background:#fff;border-radius:28px;padding:18px 18px 14px;text-align:center;box-shadow:0 24px 60px rgba(28,6,23,.2);transform:rotate(2deg)}
+.qr img{display:block;width:170px;height:170px}
+.qr span{display:block;margin-top:8px;font-size:13px;font-weight:600}
+.finale .band-lauf{margin:90px -3vw 0;background:var(--plum);color:var(--pink);transform:rotate(-1.4deg) translateY(18px)}
+.finale .band-lauf span::after{background:var(--pink)}
+footer.site{margin-top:0;padding-top:40px}
+footer.site .hinweis{flex-basis:100%;font-size:12.5px;opacity:.6}
+
+@media (max-width:900px){
+  .buehne{min-height:auto}
+  .wand{inset:-6% -30% 30% -10%;grid-template-columns:repeat(3,1fr);transform:rotate(-6deg)}
+  .s3{display:none}
+  .schleier{background:linear-gradient(0deg,var(--plum) 0%,rgba(28,6,23,.96) 36%,rgba(28,6,23,.5) 62%,rgba(28,6,23,.2) 100%)}
+  .buehne-text{padding-top:min(78vw,420px)}
+  .kacheln{grid-template-columns:1fr;gap:14px}
+  .kachel{aspect-ratio:4/3}
+  .hell-teil{padding:72px 0}
+  .zitat{padding:80px 16px 20px}
+  .sicher{grid-template-columns:1fr}
+  .zeile{grid-template-columns:1fr;gap:6px}
+  .fakten{grid-template-columns:repeat(2,1fr)}
+  .finale{padding-top:72px}
+  .finale-innen{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:560px){
+  .buehne h1{font-size:clamp(40px,11.5vw,56px)}
+  .cta .weiter{width:100%;text-align:center}
+  .kachel-text b{font-size:30px}
+  .fakt{padding:22px 18px}
+  .finale .knopf{width:100%;justify-content:center}
+}
+
+/* Fragen auf hellem Grund: weiße Karten, dunkle Schrift */
+.rosa-teil .fragen details{background:#fff;box-shadow:0 10px 30px rgba(28,6,23,.06)}
+.rosa-teil .fragen summary{color:var(--plum)}
+.rosa-teil .fragen details p{color:var(--leise-hell)}
+.rosa-teil .fragen summary::after{border-color:var(--marker)}
+
+/* Unten in der Bühne: Hinweis zu den Bildern und Knopf zum Anhalten */
+.buehne-fuss{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.buehne-fuss small{font-size:12px;color:rgba(249,233,236,.72)}
+.pause{pointer-events:auto;font:600 12.5px/1 var(--lauf);color:var(--text);background:rgba(28,6,23,.6);border:1px solid rgba(249,233,236,.25);
+  border-radius:999px;padding:8px 13px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.angehalten .zug,.angehalten .spur,.angehalten .weiter span{animation-play-state:paused !important}
+.angehalten .chip,.angehalten .blase,.angehalten .trio .mitte{animation-play-state:paused !important}
+
+/* Fokus auf hellen Flächen dunkel, sonst unsichtbar */
+.hell-teil a:focus-visible,.hell-teil summary:focus-visible,.finale a:focus-visible,.panel.rosa a:focus-visible,.panel.beige a:focus-visible,.panel.pink a:focus-visible{outline-color:var(--plum)}
+
+/* Kacheln: Hover nur mit erlaubter Bewegung, stärker als .zeig */
+@media (prefers-reduced-motion:no-preference){.js .kachel.zeig.da:hover,.kachel:hover{transform:translateY(-6px) rotate(-.5deg);transition:transform .3s ease}}
+
+.panel.pink .auge{opacity:.85}
+.app-teil{padding-top:40px}
+.zwischen-cta{display:flex;justify-content:center;margin:10px 0 0}
+.buehne .cta{align-items:center}
+.buehne-text .qr{position:absolute;right:24px;bottom:clamp(56px,10vh,110px)}
+
+@media (max-width:900px){
+  .fakten{grid-template-columns:repeat(2,1fr)}
+  .fakt{padding:20px 12px 20px 0}
+  .schleier{background:linear-gradient(0deg,var(--plum) 0%,rgba(28,6,23,.96) 40%,rgba(28,6,23,.82) 66%,rgba(28,6,23,.3) 100%)}
+  .buehne{flex-direction:column;align-items:stretch;justify-content:flex-end}
+  .buehne h1{max-width:none}
+  .buehne-fuss{position:relative;bottom:auto;padding-bottom:16px;flex-wrap:wrap}
+  .buehne-text{padding-bottom:28px}
+}
+@media (max-width:560px){
+  .kachel{aspect-ratio:auto;min-height:300px}
+  .kachel::after{background:linear-gradient(0deg,rgba(28,6,23,.94) 0%,rgba(28,6,23,.8) 55%,rgba(28,6,23,.35) 100%)}
+  .finale h2{font-size:clamp(30px,9.2vw,40px)}
+  .finale-innen>div{width:100%;min-width:0}
+  .kopfzeile h2{font-size:clamp(30px,10vw,36px)}
+  .fakt b{font-size:clamp(26px,8.5vw,34px)}
+}
