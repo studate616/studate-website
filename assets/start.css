@@ -150,3 +150,17 @@ footer.site .hinweis{flex-basis:100%;font-size:12.5px;opacity:.6}
   .kopfzeile h2{font-size:clamp(30px,10vw,36px)}
   .fakt b{font-size:clamp(26px,8.5vw,34px)}
 }
+
+/* Connected auf dunklem Grund: das pinke Handy soll leuchten, nicht verschwinden */
+.panel.nacht{background:radial-gradient(520px 480px at 26% 50%,rgba(245,115,175,.38),transparent 70%),var(--plum);color:var(--text);box-shadow:inset 0 0 0 1px rgba(245,115,175,.2)}
+.panel.nacht p{color:var(--text-leise)}
+.panel.nacht .auge{color:var(--pink)}
+.markenband{position:absolute;left:-42%;top:-4%;width:184%;height:108%;z-index:0;pointer-events:none;overflow:visible}
+.panel.nacht .tel{z-index:1}
+
+/* Gelb nur als seltener Akzent, immer auf dunklem Grund */
+.ping-wort{position:relative}
+.ping-wort::after{content:'';position:absolute;left:.06em;right:-.22em;bottom:-.17em;height:max(3px,.055em);border-radius:3px;background:var(--gelb);transform:rotate(.9deg)}
+.finale .band-lauf{box-shadow:inset 0 7px 0 var(--plum),inset 0 10px 0 var(--gelb)}
+@media (max-width:560px){.markenband{left:-60%;width:220%}}
+.panel.nacht .blase.b{background:var(--plum-3);color:var(--text);box-shadow:inset 0 0 0 1px rgba(245,115,175,.4),0 18px 40px rgba(10,2,8,.45)}
