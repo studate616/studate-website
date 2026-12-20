@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src https://gwkmoucgsroqdtgqccvy.supabase.co data:; connect-src https://gwkmoucgsroqdtgqccvy.supabase.co; base-uri 'none'; form-action 'none'">
+<title>STUDATE intern</title>
+<link rel="icon" href="/assets/favicon.png">
+<style>
+@font-face{font-family:Poppins;font-weight:800;src:url(/assets/fonts/Poppins_800ExtraBold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;src:url(/assets/fonts/Inter_400Regular.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(/assets/fonts/Inter_600SemiBold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url(/assets/fonts/Inter_700Bold.woff2) format("woff2")}
+:root{--plum:#1C0617;--pink:#F573AF;--lime:#D0F578;--butter:#F2C94C;--weiss:#fff;--leise:rgba(255,255,255,.66);--flaeche:rgba(255,255,255,.07);--rand:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plum);color:var(--weiss);font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Poppins,system-ui;font-weight:800;letter-spacing:-.02em;margin:0}
+.marker{background:var(--pink);color:var(--plum);padding:0 .25em;border-radius:6px;display:inline-block;transform:rotate(-1.2deg)}
+button{font:600 14px Inter,system-ui;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;color:var(--plum);background:var(--weiss)}
+button:disabled{opacity:.45;cursor:default}
+button.pink{background:var(--pink)}button.lime{background:var(--lime)}button.leise{background:var(--flaeche);color:var(--weiss);border:1px solid var(--rand)}
+button.gefahr{background:#3a1030;color:#ffb4c6;border:1px solid #6b2550}
+input{font:16px Inter,system-ui;padding:12px 14px;border-radius:14px;border:1px solid var(--rand);background:var(--flaeche);color:var(--weiss);width:100%}
+#anmelden{max-width:380px;margin:18vh auto 0;padding:28px;background:var(--flaeche);border:1px solid var(--rand);border-radius:28px;display:grid;gap:14px}
+#fehler{color:#ffb4c6;min-height:20px;font-weight:600}
+header{position:sticky;top:0;z-index:5;background:rgba(28,6,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rand);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:24px;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{background:var(--flaeche);color:var(--weiss);border:1px solid var(--rand)}
+nav button.an{background:var(--pink);color:var(--plum);border-color:var(--pink)}
+.zahl{background:var(--plum);color:var(--weiss);border-radius:999px;padding:0 7px;margin-left:6px;font-size:12px}
+nav button.an .zahl{background:var(--plum)}
+main{padding:20px;max-width:1400px;margin:0 auto}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kachel{background:var(--flaeche);border:1px solid var(--rand);border-radius:20px;padding:14px 16px}
+.kachel b{display:block;font:800 28px Poppins,system-ui}.kachel span{color:var(--leise);font-size:13px}
+.kachel.warn{background:#3a1030;border-color:#6b2550}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:260px;background:#000}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.fotos img:first-child{grid-row:1/3}
+.fotos.f1{grid-template-columns:1fr}.fotos.f2{grid-template-columns:1fr 1fr}.fotos.f2 img:first-child{grid-row:auto}.fotos.f2 img{grid-row:1/3}
+.inhalt{padding:14px 16px;display:grid;gap:8px;flex:1}
+.name{font:800 20px Poppins,system-ui}
+.klein{color:var(--leise);font-size:13px}
+.marken{display:flex;flex-wrap:wrap;gap:6px}
+.marke{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--flaeche);border:1px solid var(--rand)}
+.marke.rot{background:#6b2550;border-color:#6b2550}.marke.gelb{background:var(--butter);color:var(--plum)}.marke.gruen{background:var(--lime);color:var(--plum)}
+.meldung{font-size:13px;background:rgba(245,115,175,.12);border-radius:12px;padding:7px 10px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
+.leer{color:var(--leise);padding:40px 0;text-align:center}
+#gross{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+#gross img{max-width:94vw;max-height:94vh;border-radius:16px}
+#suche{display:none;gap:8px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--rand);text-align:left}
+</style>
+</head>
+<body>
+<form id="anmelden" onsubmit="return false">
+  <h1><span class="marker">studate</span> intern</h1>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Team-Passwort" autofocus>
+  <button class="pink" id="los" type="submit">Anmelden</button>
+  <div id="fehler"></div>
+</form>
+<div id="app" hidden>
+  <header>
+    <h1><span class="marker">studate</span> intern</h1>
+    <nav id="nav"></nav>
+    <button class="leise" id="ab">Abmelden</button>
+  </header>
+  <main>
+    <div id="kopf" class="kacheln"></div>
+    <div id="suche"><input id="suchfeld" placeholder="Name suchen"><button class="pink" id="suchen">Suchen</button></div>
+    <div id="liste"></div>
+  </main>
+</div>
+<div id="gross"><img alt=""></div>
+<script>
+'use strict';
+const URL_FN = 'https://gwkmoucgsroqdtgqccvy.supabase.co/functions/v1/intern';
+const FOTO_OK = 'https://gwkmoucgsroqdtgqccvy.supabase.co/storage/';
+const LISTEN = [['lage','Überblick'],['gemeldet','Gemeldet'],['ungeprueft','Ungeprüft'],['neu','Neu (7 Tage)'],['gesperrt','Gesperrt'],['suche','Suche'],['wache','Ping-Wache']];
+const GRUND = {ki_fake:'KI/Fake', kein_echtes_foto:'Kein echtes Foto', meme_fake:'Meme/Fake', unangemessen:'Unangemessen'};
+let token = sessionStorage.getItem('intern'), ansicht = 'lage', lage = null;
+const $ = (id) => document.getElementById(id);
+const el = (tag, klasse, text) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (text != null) e.textContent = text; return e; };
+const zeit = (t) => t ? new Date(t).toLocaleString('de-DE', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '–';
+const seit = (t) => { if (!t) return '–'; const m = Math.round((Date.now() - new Date(t)) / 60000); return m < 60 ? `vor ${m} Min.` : m < 1440 ? `vor ${Math.round(m/60)} Std.` : `vor ${Math.round(m/1440)} T.`; };
+
+async function rufe(daten) {
+  const r = await fetch(URL_FN, {method:'POST', headers:{'content-type':'application/json', ...(token ? {authorization:'Bearer ' + token} : {})}, body: JSON.stringify(daten)});
+  const j = await r.json().catch(() => ({fehler:'Keine Antwort'}));
+  if (r.status === 401 && daten.art !== 'anmelden') { abmelden(); throw new Error(j.fehler || 'Bitte neu anmelden.'); }
+  if (!r.ok) throw new Error(j.fehler || 'Fehler ' + r.status);
+  return j;
+}
+function abmelden() { token = null; sessionStorage.removeItem('intern'); $('app').hidden = true; $('anmelden').style.display = 'grid'; }
+$('los').onclick = async () => {
+  $('fehler').textContent = ''; $('los').disabled = true;
+  try { const j = await rufe({art:'anmelden', passwort: $('pw').value}); token = j.token; sessionStorage.setItem('intern', token); $('pw').value = ''; start(); }
+  catch (e) { $('fehler').textContent = e.message; }
+  finally { $('los').disabled = false; }
+};
+$('ab').onclick = abmelden;
+$('gross').onclick = () => { $('gross').style.display = 'none'; };
+$('suchen').onclick = () => zeige('suche');
+$('suchfeld').onkeydown = (e) => { if (e.key === 'Enter') zeige('suche'); };
+
+function nav() {
+  const n = $('nav'); n.replaceChildren();
+  for (const [k, t] of LISTEN) {
+    const b = el('button', ansicht === k ? 'an' : '', t);
+    const zahl = lage && {gemeldet: lage.gemeldet, ungeprueft: lage.ungeprueft, gesperrt: lage.gesperrt, wache: lage.wache_7t}[k];
+    if (zahl) b.append(el('span', 'zahl', String(zahl)));
+    b.onclick = () => zeige(k); n.append(b);
+  }
+}
+async function kopf() {
+  lage = await rufe({art:'lage'});
+  const k = $('kopf'); k.replaceChildren();
+  const r = lage.runde || {};
+  const daten = [
+    [lage.aktiv_24h, 'aktiv in 24 Std.'], [lage.aktiv_7t, 'aktiv in 7 Tagen'], [lage.neu_24h, 'neu in 24 Std.'], [lage.profile, 'Profile gesamt'],
+    [lage.pings_24h, 'Pings in 24 Std.'], [lage.connects_24h, 'Connects in 24 Std.'], [lage.nachrichten_24h, 'Nachrichten in 24 Std.'], [lage.abos, 'aktive Abos'],
+    [lage.gemeldet, 'offene Meldungen', lage.gemeldet > 0], [lage.ungeprueft, 'ungeprüfte Profile'], [lage.konten_gesperrt, 'Konten gesperrt'],
+    [lage.wache_7t, 'Ping-Wache: Funde in 7 Tagen', lage.wache_7t > 0],
+    [r.aktiv ? (r.zusagen ?? 0) : 'aus', r.aktiv ? 'Zusagen Mittwochsrunde ' + new Date(r.naechste).toLocaleDateString('de-DE') : 'Mittwochsrunde'],
+  ];
+  for (const [z, t, warn] of daten) { const d = el('div', 'kachel' + (warn ? ' warn' : '')); d.append(el('b', null, String(z)), el('span', null, t)); k.append(d); }
+  const w = el('div', 'kachel'); w.append(el('b', null, lage.wache_letzter_lauf ? seit(lage.wache_letzter_lauf) : '–'), el('span', null, 'letzter Lauf der Ping-Wache')); k.append(w);
+  nav();
+}
+function foto(url) {
+  if (typeof url !== 'string' || !url.startsWith(FOTO_OK)) return null;
+  const i = el('img'); i.loading = 'lazy'; i.src = url; i.alt = '';
+  i.onclick = (e) => { e.stopPropagation(); const g = $('gross'); g.querySelector('img').src = url; g.style.display = 'flex'; };
+  return i;
+}
+function karte(p) {
+  const k = el('article', 'karte');
+  const f = el('div', 'fotos'); (p.fotos || []).slice(0, 3).map(foto).filter(Boolean).forEach((i) => f.append(i));
+  if (!f.children.length) f.append(el('div', 'leer', 'Kein Foto'));
+  if (f.children.length < 3) f.classList.add('f' + f.children.length);
+  const c = el('div', 'inhalt');
+  c.append(el('div', 'name', `${p.name || '?'}${p.alter ? ', ' + p.alter : ''}`));
+  c.append(el('div', 'klein', [p.studiengang, p.semester ? p.semester + '. Sem.' : null, p.uni].filter(Boolean).join(' · ')));
+  const m = el('div', 'marken');
+  if (p.sperr_grund) m.append(el('span', 'marke rot', 'Gesperrt: ' + (GRUND[p.sperr_grund] || p.sperr_grund)));
+  if (p.konto_gesperrt) m.append(el('span', 'marke rot', 'Konto gesperrt'));
+  if (p.geprueft) m.append(el('span', 'marke gruen', 'Geprüft'));
+  if (p.verifiziert) m.append(el('span', 'marke', 'Studi-Haken'));
+  if (p.pausiert) m.append(el('span', 'marke gelb', 'Pausiert'));
+  m.append(el('span', 'marke', 'seit ' + zeit(p.erstellt)), el('span', 'marke', 'zuletzt ' + seit(p.zuletzt)));
+  c.append(m);
+  if (p.bio) c.append(el('div', 'klein', p.bio));
+  for (const r of p.meldungen || []) c.append(el('div', 'meldung', `Gemeldet: ${r.grund}${r.von_admin ? ' (Admin)' : ''} · ${zeit(r.am)}`));
+  k.append(f, c);
+  const b = el('div', 'knoepfe');
+  const knopf = (text, klasse, daten, frage) => { const x = el('button', klasse, text); x.onclick = () => aktion(p, daten, frage, x); b.append(x); };
+  if (p.sperr_grund) knopf('Sperre aufheben', 'lime', {aktion:'entsperren'}, `Sperre von ${p.name} aufheben? Das Konto ist dann wieder frei.`);
+  else {
+    if (!p.geprueft) knopf('Passt', 'lime', {aktion:'geprueft'});
+    knopf('KI/Fake sperren', 'gefahr', {aktion:'sperren', grund:'ki_fake'}, `${p.name} als KI/Fake sperren? Das ganze Konto wird gesperrt.`);
+    knopf('Kein echtes Foto', 'gefahr', {aktion:'sperren', grund:'kein_echtes_foto'}, `${p.name}: kein echtes Foto? Das ganze Konto wird gesperrt.`);
+    knopf('Unangemessen', 'leise', {aktion:'sperren', grund:'unangemessen'}, `${p.name} als unangemessen ausblenden?`);
+  }
+  if ((p.meldungen || []).length) knopf('Meldungen erledigt', 'leise', {aktion:'meldungen_erledigt'});
+  k.append(b);
+  return k;
+}
+async function aktion(p, daten, frage, knopf) {
+  if (frage && !confirm(frage)) return;
+  knopf.disabled = true;
+  try { await rufe({art:'aktion', id: p.id, ...daten}); await kopf(); await zeige(ansicht, true); }
+  catch (e) { alert(e.message); knopf.disabled = false; }
+}
+async function zeige(was, still) {
+  ansicht = was; nav();
+  $('suche').style.display = was === 'suche' ? 'flex' : 'none';
+  const l = $('liste');
+  if (!still) l.replaceChildren(el('div', 'leer', 'Lädt …'));
+  try {
+    if (was === 'lage') { l.replaceChildren(el('div', 'leer', 'Gemeldet und Ungeprüft am besten täglich durchgehen. KI/Fake und Kein echtes Foto sperren das ganze Konto.')); return; }
+    if (was === 'wache') {
+      const w = await rufe({art:'wache'});
+      if (!w.length) { l.replaceChildren(el('div', 'leer', 'Keine Funde. Jeder Ping mit Mitteilung ist beim Empfänger angekommen.')); return; }
+      const t = el('table'); t.append(Object.assign(el('tr'), {innerHTML:'<th>Gefunden</th><th>Grund</th>'}));
+      for (const x of w) { const r = el('tr'); r.append(el('td', null, zeit(x.am)), el('td', null, x.grund)); t.append(r); }
+      l.replaceChildren(t); return;
+    }
+    if (was === 'suche' && !$('suchfeld').value.trim()) { l.replaceChildren(el('div', 'leer', 'Namen eingeben.')); return; }
+    const ps = await rufe({art:'profile', liste: was, suche: $('suchfeld').value.trim(), limit: 120});
+    if (!ps.length) { l.replaceChildren(el('div', 'leer', 'Nichts zu tun.')); return; }
+    const r = el('div', 'raster'); ps.forEach((p) => r.append(karte(p))); l.replaceChildren(r);
+  } catch (e) { l.replaceChildren(el('div', 'leer', e.message)); }
+}
+async function start() {
+  $('anmelden').style.display = 'none'; $('app').hidden = false;
+  try { await kopf(); await zeige(ansicht); } catch (e) { $('fehler').textContent = e.message; }
+}
+if (token) start();
+setInterval(() => { if (token && !document.hidden) kopf().catch(() => {}); }, 60000);
+</script>
+</body>
+</html>
