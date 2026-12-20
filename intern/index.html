@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src https://gwkmoucgsroqdtgqccvy.supabase.co data:; connect-src https://gwkmoucgsroqdtgqccvy.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://gwkmoucgsroqdtgqccvy.supabase.co data:; connect-src https://gwkmoucgsroqdtgqccvy.supabase.co; base-uri 'none'; form-action 'none'">
 <title>STUDATE intern</title>
 <link rel="icon" href="/assets/favicon.png">
 <style>
@@ -39,6 +39,14 @@ main{padding:20px;max-width:1400px;margin:0 auto}
 .kachel.warn{background:#3a1030;border-color:#6b2550}
 .kachel.breit{grid-column:span 2}.balken{height:8px;border-radius:8px;background:#ffffff14;margin:10px 0 6px;overflow:hidden}.balken i{display:block;height:100%;background:var(--lime,#d4f57a);border-radius:8px}.balken i.voll{background:#ff6b8a}
 h2.abschnitt{font:800 20px Poppins,system-ui;margin:8px 0 14px}
+.zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-bottom:22px}
+.zbox{background:var(--flaeche);border:1px solid var(--rand);border-radius:20px;padding:16px 18px}
+.zbox h3{font:700 15px Poppins,system-ui;margin:0 0 4px}.zbox .gross{font:800 26px Poppins,system-ui}.zbox .leise{color:var(--leise);font-size:12.5px}
+.saeulen{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:12px}.saeulen div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.saeulen i{display:block;width:100%;background:#e87cb4;border-radius:5px 5px 2px 2px;min-height:2px}.saeulen div.heute i{background:#d4f57a}.saeulen small{font-size:9.5px;color:var(--leise);margin-top:4px}
+.zeile{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.zeile .spur{height:8px;background:#ffffff12;border-radius:8px;overflow:hidden}.zeile .spur i{display:block;height:100%;background:#e87cb4;border-radius:8px}
+.zeile b{font-weight:700;font-variant-numeric:tabular-nums}
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .karte{background:var(--flaeche);border:1px solid var(--rand);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
 .fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:260px;background:#000}
@@ -85,7 +93,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 'use strict';
 const URL_FN = 'https://gwkmoucgsroqdtgqccvy.supabase.co/functions/v1/intern';
 const FOTO_OK = 'https://gwkmoucgsroqdtgqccvy.supabase.co/storage/';
-const LISTEN = [['lage','Überblick'],['gemeldet','Gemeldet'],['ungeprueft','Ungeprüft'],['neu','Neu (7 Tage)'],['gesperrt','Gesperrt'],['suche','Suche'],['wache','Ping-Wache']];
+const LISTEN = [['lage','Überblick'],['zahlen','Zahlen'],['gemeldet','Gemeldet'],['ungeprueft','Ungeprüft'],['neu','Neu (7 Tage)'],['gesperrt','Gesperrt'],['suche','Suche'],['wache','Ping-Wache']];
 const GRUND = {ki_fake:'KI/Fake', kein_echtes_foto:'Kein echtes Foto', meme_fake:'Meme/Fake', unangemessen:'Unangemessen'};
 let token = sessionStorage.getItem('intern'), ansicht = 'lage', lage = null;
 const $ = (id) => document.getElementById(id);
@@ -184,6 +192,42 @@ function karte(p) {
   k.append(b);
   return k;
 }
+const SCHRITT = {name:'Name', fotos:'Fotos', uni:'Uni', interessen:'Interessen', alter:'Alter', offenFuer:'Offen für', studiengang:'Studiengang', geschlecht:'Geschlecht', semester:'Semester', bio:'Bio', ausweis:'Ausweis'};
+const WERT = {m:'Männer', w:'Frauen', d:'Divers', '?':'unbekannt', de:'Deutsch', en:'Englisch', tr:'Türkisch', es:'Spanisch', fr:'Französisch', it:'Italienisch', pt:'Portugiesisch', pl:'Polnisch', nl:'Niederländisch'};
+function zahlenAnsicht(z) {
+  const box = (titel, gross, leise) => { const b = el('div', 'zbox'); b.append(el('h3', null, titel)); if (gross != null) b.append(el('div', 'gross', String(gross))); if (leise) b.append(el('div', 'leise', leise)); return b; };
+  const zeilen = (b, liste, name, wert, text) => {
+    const max = Math.max(1, ...liste.map(wert));
+    for (const x of liste) { const z = el('div', 'zeile'); const sp = el('div', 'spur'); const i = el('i'); i.style.width = Math.max(1, wert(x) / max * 100) + '%'; sp.append(i); z.append(el('span', null, name(x)), sp, el('b', null, text ? text(x) : String(wert(x)))); b.append(z); }
+    if (!liste.length) b.append(el('div', 'leise', 'Noch keine Daten.'));
+    return b;
+  };
+  const tage = z.verlauf || [];
+  const verlauf = (feld, titel) => {
+    const summe = tage.slice(-7).reduce((a, t) => a + t[feld], 0), vorher = tage.slice(0, 7).reduce((a, t) => a + t[feld], 0);
+    const diff = vorher ? Math.round((summe - vorher) / vorher * 100) : null;
+    const b = box(titel, summe, `letzte 7 Tage${diff == null ? '' : ` · ${diff >= 0 ? '+' : ''}${diff} % zur Woche davor`} · heute ${tage.length ? tage[tage.length - 1][feld] : 0}`);
+    const s = el('div', 'saeulen'); const max = Math.max(1, ...tage.map((t) => t[feld]));
+    tage.forEach((t, n) => { const d = el('div', n === tage.length - 1 ? 'heute' : ''); const i = el('i'); i.style.height = Math.max(2, t[feld] / max * 100) + '%'; d.title = `${new Date(t.tag).toLocaleDateString('de-DE', {weekday:'short', day:'numeric', month:'numeric'})}: ${t[feld]}`; d.append(i, el('small', null, new Date(t.tag).toLocaleDateString('de-DE', {day:'numeric'}))); s.append(d); });
+    b.append(s); return b;
+  };
+  const wrap = el('div');
+  const g1 = el('div', 'zgrid'); g1.append(verlauf('neu', 'Neue Profile'), verlauf('pings', 'Pings'), verlauf('connects', 'Connects'), verlauf('nachrichten', 'Nachrichten'));
+  const a = z.abos || {}, o = z.onboarding || {}, m = z.mitteilungen || {};
+  const quote = o.gestartet_7t ? Math.round(o.fertig_7t / o.gestartet_7t * 100) : null;
+  const g2 = el('div', 'zgrid');
+  g2.append(box('Bezahlte Abos', a.bezahlt ?? 0, `${a.laeuft_ab_7t ?? 0} verlängern sich oder laufen in 7 Tagen ab · ${a.geschenkt ?? 0} geschenkt`));
+  g2.append(zeilen(box('Onboarding (7 Tage)', quote == null ? '–' : quote + ' %', `${o.fertig_7t ?? 0} fertig von ${o.gestartet_7t ?? 0} gestartet · wo abgebrochen wird:`), o.abbrueche || [], (x) => SCHRITT[x.schritt] || x.schritt, (x) => x.anzahl));
+  g2.append(box('Mitteilungen erlaubt', m.profile ? Math.round(m.mit_push / m.profile * 100) + ' %' : '–', `${m.mit_push ?? 0} von ${m.profile ?? 0} Profilen bekommen Push-Mitteilungen`));
+  const g3 = el('div', 'zgrid');
+  g3.append(zeilen(box('Unis (Top 15)', null, 'Profile gesamt, in Klammern neu in den letzten 7 Tagen'), z.unis || [], (x) => x.uni.replace(/^de-/, ''), (x) => x.profile, (x) => `${x.profile} (+${x.neu_7t})`));
+  g3.append(zeilen(box('Geschlecht'), z.geschlecht || [], (x) => WERT[x.wert] || x.wert, (x) => x.anzahl));
+  g3.append(zeilen(box('Alter'), z.alter || [], (x) => x.wert, (x) => x.anzahl));
+  g3.append(zeilen(box('App-Sprache', null, 'nur Profile mit Mitteilungen'), z.sprachen || [], (x) => WERT[x.sprache] || x.sprache, (x) => x.anzahl));
+  g3.append(zeilen(box('Meldungen (30 Tage)'), z.meldungen_30t || [], (x) => x.grund, (x) => x.anzahl));
+  wrap.append(el('h2', 'abschnitt', 'Verlauf (14 Tage)'), g1, el('h2', 'abschnitt', 'Abos, Onboarding, Mitteilungen'), g2, el('h2', 'abschnitt', 'Wer ist dabei'), g3);
+  return wrap;
+}
 async function aktion(p, daten, frage, knopf) {
   if (frage && !confirm(frage)) return;
   knopf.disabled = true;
@@ -203,6 +247,7 @@ async function zeige(was, still) {
         el('div', 'leer', 'KI/Fake und Kein echtes Foto sperren das ganze Konto. Gemeldet und Ungeprüft am besten täglich durchgehen.'));
       return;
     }
+    if (was === 'zahlen') { l.replaceChildren(zahlenAnsicht(await rufe({art:'zahlen'}))); return; }
     if (was === 'wache') {
       const w = await rufe({art:'wache'});
       if (!w.length) { l.replaceChildren(el('div', 'leer', 'Keine Funde. Jeder Ping mit Mitteilung ist beim Empfänger angekommen.')); return; }
