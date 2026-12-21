@@ -39,6 +39,7 @@ main{padding:20px;max-width:1400px;margin:0 auto}
 .kachel.warn{background:#3a1030;border-color:#6b2550}
 .kachel.breit{grid-column:span 2}.balken{height:8px;border-radius:8px;background:#ffffff14;margin:10px 0 6px;overflow:hidden}.balken i{display:block;height:100%;background:var(--lime,#d4f57a);border-radius:8px}.balken i.voll{background:#ff6b8a}
 h2.abschnitt{font:800 20px Poppins,system-ui;margin:8px 0 14px}
+
 .limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:-8px 0 22px}
 .limit{background:var(--flaeche);border:1px solid var(--rand);border-radius:22px;padding:18px 20px}
 .limit h3{font:800 17px Poppins,system-ui;margin:0;display:flex;align-items:center;gap:10px}
@@ -88,6 +89,29 @@ h2.abschnitt{font:800 20px Poppins,system-ui;margin:8px 0 14px}
 #gross img{max-width:94vw;max-height:94vh;border-radius:16px}
 #suche{display:none;gap:8px;margin-bottom:16px}
 table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--rand);text-align:left}
+@media (max-width: 700px) {
+  header{padding:10px 12px 8px;gap:8px}
+  header h1{font-size:20px}
+  #ab{order:2;padding:7px 12px;font-size:13px}
+  nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -12px;padding:2px 12px 4px}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:none;padding:8px 13px;font-size:13.5px}
+  main{padding:12px}
+  .kacheln{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+  .kachel{padding:11px 12px;border-radius:16px}.kachel b{font-size:22px}.kachel span{font-size:12px}
+  .kachel.breit{grid-column:1/-1}
+  .limits{grid-template-columns:1fr;gap:10px;margin:0 0 16px}
+  .limit{padding:14px 14px;border-radius:18px}
+  .gross2{font-size:24px}
+  .raster{grid-template-columns:1fr;gap:12px}
+  .fotos{height:300px}
+  .zgrid{grid-template-columns:1fr;gap:10px}
+  .zbox{padding:14px}
+  .knoepfe{padding:0 12px 12px}.abozeile,.pnotizen{padding-left:12px;padding-right:12px}
+  .knoepfe button,.abozeile button{padding:9px 12px;font-size:13px}
+  .senden{padding:14px;border-radius:18px}.notizform{padding:14px;border-radius:18px}
+  #suche{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -411,7 +435,17 @@ async function zeige(was, still) {
 }
 async function start() {
   $('anmelden').style.display = 'none'; $('app').hidden = false;
-  try { await kopf(); await zeige(ansicht); } catch (e) { $('fehler').textContent = e.message; }
+  nav();
+  // Kopf und Liste getrennt: Scheitert eins (kurz keine Verbindung, Server beschäftigt), steht das andere trotzdem,
+  // und statt einer leeren Seite kommt ein Knopf zum Neuladen
+  const [a, b] = await Promise.allSettled([kopf(), zeige(ansicht)]);
+  if (!token) return;
+  if (a.status === 'rejected') {
+    const k = $('kopf'); const box = el('div', 'kachel breit warn');
+    const btn = el('button', 'pink', 'Nochmal laden'); btn.onclick = () => { k.replaceChildren(); start(); };
+    box.append(el('span', null, 'Die Zahlen konnten gerade nicht geladen werden. '), btn); k.replaceChildren(box);
+  }
+  if (b.status === 'rejected') $('liste').replaceChildren(el('div', 'leer', b.reason?.message || 'Konnte nicht laden.'));
 }
 if (token) start();
 setInterval(() => { if (token && !document.hidden) kopf().catch(() => {}); }, 60000);
