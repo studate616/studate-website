@@ -164,7 +164,8 @@ async function kopf() {
   ];
   for (const [z, t, warn] of daten) { const d = el('div', 'kachel' + (warn ? ' warn' : '')); d.append(el('b', null, String(z)), el('span', null, t)); k.append(d); }
   const w = el('div', 'kachel'); w.append(el('b', null, lage.wache_letzter_lauf ? seit(lage.wache_letzter_lauf) : '–'), el('span', null, 'letzter Lauf der Ping-Wache')); k.append(w);
-  kontingente().catch(() => {});
+  // Die Kontingente nur beim ersten Laden, sonst leert der Minutentakt das Eingabefeld beim Tippen
+  if (!$('limits').children.length) kontingente().catch(() => {});
   nav();
 }
 function foto(url) {
@@ -224,7 +225,8 @@ function karte(p) {
   sp.onclick = merken; inp.onkeydown = (e) => { if (e.key === 'Enter') merken(); };
   zeile.append(inp, sp); nz.append(zeile); k.append(nz);
   const unbegrenzt = abo && abo.aktiv && !abo.bis;
-  if (!unbegrenzt && abo?.quelle !== 'studate_konto') {
+  const bezahlt = abo && abo.aktiv && /revenuecat/.test(abo.quelle || '');
+  if (!unbegrenzt && !bezahlt && abo?.quelle !== 'studate_konto') {
     const z = el('div', 'abozeile'); z.append(el('span', null, abo && abo.aktiv ? 'Abo verlängern:' : 'Abo schenken:'));
     for (const [tage, text] of [[7, '1 Woche'], [30, '1 Monat'], [180, '6 Monate']]) {
       const x = el('button', 'leise', text);
@@ -269,7 +271,6 @@ async function kontingente() {
   const kb = el('div', 'limit');
   const rest = ki.guthaben_rest, jeProfil = Number(ki.usd_je_profil) || null;
   const reicht = rest != null && jeProfil ? Math.floor(rest / jeProfil) : null;
-  const kp = ki.guthaben_eingetragen ? Math.min(100, (1 - rest / ki.guthaben_eingetragen) * 100) : 0;
   const kh = el('h3'); kh.append(el('span', 'ampel ' + (rest == null ? 'gelb' : rest < 2 ? 'rot' : rest < 5 ? 'gelb' : '')), document.createTextNode('KI-Guthaben (Anthropic)'));
   kb.append(kh, el('div', 'satz', 'Prüft Studentenausweise und Profilfotos. Ist das Guthaben leer, klappt der Studi-Haken nicht.'));
   if (rest == null) kb.append(el('div', 'gross2', 'nicht eingetragen'), el('div', 'satz', 'Einmal den Stand aus console.anthropic.com (Billing) eintragen, dann rechnet das Dashboard selbst weiter.'));
@@ -286,7 +287,7 @@ async function kontingente() {
   e.append(inp, btn); kb.append(e);
   box.append(sb, kb);
 }
-const ABOQUELLE = {revenuecat:'bezahlt', manuell_geschenk:'geschenkt', gruender_geschenk:'Gründer', studate_konto:'Studate'};
+const ABOQUELLE = {revenuecat:'bezahlt', revenuecat_studium:'bezahlt', manuell_geschenk:'geschenkt', gruender_geschenk:'Gründer', studate_konto:'Studate'};
 const SCHRITT = {name:'Name', fotos:'Fotos', uni:'Uni', interessen:'Interessen', alter:'Alter', offenFuer:'Offen für', studiengang:'Studiengang', geschlecht:'Geschlecht', semester:'Semester', bio:'Bio', ausweis:'Ausweis'};
 const WERT = {m:'Männer', w:'Frauen', d:'Divers', '?':'unbekannt', de:'Deutsch', en:'Englisch', tr:'Türkisch', es:'Spanisch', fr:'Französisch', it:'Italienisch', pt:'Portugiesisch', pl:'Polnisch', nl:'Niederländisch'};
 function zahlenAnsicht(z) {
