@@ -56,6 +56,8 @@ h2.abschnitt{font:800 20px Poppins,system-ui;margin:8px 0 14px}
 .notiz{background:var(--flaeche);border:1px solid var(--rand);border-radius:18px;padding:14px 16px;margin-bottom:10px}.notiz.erledigt{opacity:.55}
 .notiz .kopfz{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--leise);margin-bottom:6px}.notiz .text{white-space:pre-wrap;font-size:14.5px;line-height:1.45}
 .notiz .knoepfe{padding:10px 0 0}
+.pnotizen{padding:10px 16px 16px;border-top:1px solid var(--rand);display:grid;gap:6px}.pnotiz{font-size:12.5px;color:var(--leise);background:#ffffff0a;border-radius:10px;padding:6px 10px}
+.pnotizfeld{display:flex;gap:6px}.pnotizfeld input{padding:8px 12px;font-size:13.5px}.pnotizfeld button{padding:6px 12px;font-size:12.5px}
 .zgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-bottom:22px}
 .zbox{background:var(--flaeche);border:1px solid var(--rand);border-radius:20px;padding:16px 18px}
 .zbox h3{font:700 15px Poppins,system-ui;margin:0 0 4px}.zbox .gross{font:800 26px Poppins,system-ui}.zbox .leise{color:var(--leise);font-size:12.5px}
@@ -204,7 +206,23 @@ function karte(p) {
     knopf('Unangemessen', 'leise', {aktion:'sperren', grund:'unangemessen'}, `${p.name} als unangemessen ausblenden?`);
   }
   if ((p.meldungen || []).length) knopf('Meldungen erledigt', 'leise', {aktion:'meldungen_erledigt'});
+  if (!p.sperr_grund) {
+    const kuerzlich = p.foto_bitte_am && Date.now() - new Date(p.foto_bitte_am).getTime() < 3 * 86400000;
+    const fb = el('button', 'leise', kuerzlich ? 'Foto-Hinweis geschickt ' + zeit(p.foto_bitte_am) : p.hat_push ? 'Bitte Fotos verbessern' : 'Foto-Hinweis (hat Mitteilungen aus)');
+    fb.disabled = kuerzlich || !p.hat_push;
+    if (!p.hat_push) fb.title = 'Diese Person hat Mitteilungen aus.';
+    fb.onclick = () => aktion(p, {aktion:'foto_bitte', von: meinName()}, `${p.name} eine freundliche Mitteilung schicken?\n\n„Kurzer Tipp zu deinen Fotos: Nimm am besten klare Fotos von dir, auf denen man dich gut erkennt: jedes Bild nur einmal und ohne Text im Bild. So bekommst du mehr Pings.“\n\nKommt in der Sprache der Person an, nicht gesperrt.`, fb);
+    b.append(fb);
+  }
   k.append(b);
+  // Interne Notizen: sieht nur das Team
+  const nz = el('div', 'pnotizen');
+  for (const n of (p.interne_notizen || []).slice(0, 4)) nz.append(el('div', 'pnotiz', `${n.text} · ${n.von}, ${zeit(n.am)}`));
+  const zeile = el('div', 'pnotizfeld'); const inp = el('input'); inp.placeholder = 'Interne Notiz (sieht nur das Team)'; inp.maxLength = 2000;
+  const sp = el('button', 'leise', 'Merken');
+  const merken = async () => { const t = inp.value.trim(); if (!t) return; sp.disabled = true; try { await rufe({art:'aktion', id: p.id, aktion:'notiz', text: t, von: meinName()}); await zeige(ansicht, true); } catch (e) { alert(e.message); sp.disabled = false; } };
+  sp.onclick = merken; inp.onkeydown = (e) => { if (e.key === 'Enter') merken(); };
+  zeile.append(inp, sp); nz.append(zeile); k.append(nz);
   const unbegrenzt = abo && abo.aktiv && !abo.bis;
   if (!unbegrenzt && abo?.quelle !== 'studate_konto') {
     const z = el('div', 'abozeile'); z.append(el('span', null, abo && abo.aktiv ? 'Abo verlängern:' : 'Abo schenken:'));
@@ -304,6 +322,11 @@ function zahlenAnsicht(z) {
   g3.append(zeilen(box('Meldungen (30 Tage)'), z.meldungen_30t || [], (x) => x.grund, (x) => x.anzahl));
   wrap.append(el('h2', 'abschnitt', 'Verlauf (14 Tage)'), g1, el('h2', 'abschnitt', 'Abos, Onboarding, Mitteilungen'), g2, el('h2', 'abschnitt', 'Wer ist dabei'), g3);
   return wrap;
+}
+function meinName() {
+  let n = localStorage.getItem('intern_name');
+  if (!n) { n = (prompt('Dein Name (steht bei Notizen und Hinweisen):') || '').trim().slice(0, 40); if (n) localStorage.setItem('intern_name', n); }
+  return n || 'Team';
 }
 const NOTIZART = {fehler:'Fehler', idee:'Idee', notiz:'Notiz'};
 async function notizenAnsicht() {
