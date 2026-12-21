@@ -62,6 +62,8 @@ h2.abschnitt{font:800 20px Poppins,system-ui;margin:8px 0 14px}
 .marke.rot{background:#6b2550;border-color:#6b2550}.marke.gelb{background:var(--butter);color:var(--plum)}.marke.gruen{background:var(--lime);color:var(--plum)}
 .meldung{font-size:13px;background:rgba(245,115,175,.12);border-radius:12px;padding:7px 10px}
 .knoepfe{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
+.abozeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 16px;border-top:1px solid var(--rand)}.abozeile>span{font-size:12.5px;color:var(--leise);margin-right:2px}
+.abozeile button{padding:6px 11px;font-size:12.5px}
 .leer{color:var(--leise);padding:40px 0;text-align:center}
 #gross{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
 #gross img{max-width:94vw;max-height:94vh;border-radius:16px}
@@ -93,7 +95,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 'use strict';
 const URL_FN = 'https://gwkmoucgsroqdtgqccvy.supabase.co/functions/v1/intern';
 const FOTO_OK = 'https://gwkmoucgsroqdtgqccvy.supabase.co/storage/';
-const LISTEN = [['lage','Überblick'],['zahlen','Zahlen'],['gemeldet','Gemeldet'],['ungeprueft','Ungeprüft'],['neu','Neu (7 Tage)'],['gesperrt','Gesperrt'],['suche','Suche'],['wache','Ping-Wache']];
+const LISTEN = [['lage','Überblick'],['zahlen','Zahlen'],['gemeldet','Gemeldet'],['ungeprueft','Ungeprüft'],['neu','Neu (7 Tage)'],['gesperrt','Gesperrt'],['abo','Abos'],['suche','Suche'],['wache','Ping-Wache']];
 const GRUND = {ki_fake:'KI/Fake', kein_echtes_foto:'Kein echtes Foto', meme_fake:'Meme/Fake', unangemessen:'Unangemessen'};
 let token = sessionStorage.getItem('intern'), ansicht = 'lage', lage = null;
 const $ = (id) => document.getElementById(id);
@@ -124,7 +126,7 @@ function nav() {
   const n = $('nav'); n.replaceChildren();
   for (const [k, t] of LISTEN) {
     const b = el('button', ansicht === k ? 'an' : '', t);
-    const zahl = lage && {gemeldet: lage.gemeldet, ungeprueft: lage.ungeprueft, gesperrt: lage.gesperrt, wache: lage.wache_7t}[k];
+    const zahl = lage && {gemeldet: lage.gemeldet, ungeprueft: lage.ungeprueft, gesperrt: lage.gesperrt, wache: lage.wache_7t, abo: lage.abos}[k];
     if (zahl) b.append(el('span', 'zahl', String(zahl)));
     b.onclick = () => zeige(k); n.append(b);
   }
@@ -174,6 +176,10 @@ function karte(p) {
   if (p.geprueft) m.append(el('span', 'marke gruen', 'Geprüft'));
   if (p.verifiziert) m.append(el('span', 'marke', 'Studi-Haken'));
   if (p.pausiert) m.append(el('span', 'marke gelb', 'Pausiert'));
+  const abo = p.abo;
+  if (abo && abo.aktiv) m.append(el('span', 'marke gruen', `studate∞ ${ABOQUELLE[abo.quelle] || ''} ${abo.bis ? 'bis ' + new Date(abo.bis).toLocaleDateString('de-DE') : 'unbegrenzt'}`.replace(/\s+/g, ' ')));
+  else if (abo && abo.bis) m.append(el('span', 'marke', 'Abo abgelaufen am ' + new Date(abo.bis).toLocaleDateString('de-DE')));
+  else m.append(el('span', 'marke', 'Kein Abo'));
   m.append(el('span', 'marke', 'seit ' + zeit(p.erstellt)), el('span', 'marke', 'zuletzt ' + seit(p.zuletzt)));
   c.append(m);
   if (p.bio) c.append(el('div', 'klein', p.bio));
@@ -190,8 +196,24 @@ function karte(p) {
   }
   if ((p.meldungen || []).length) knopf('Meldungen erledigt', 'leise', {aktion:'meldungen_erledigt'});
   k.append(b);
+  const unbegrenzt = abo && abo.aktiv && !abo.bis;
+  if (!unbegrenzt && abo?.quelle !== 'studate_konto') {
+    const z = el('div', 'abozeile'); z.append(el('span', null, abo && abo.aktiv ? 'Abo verlängern:' : 'Abo schenken:'));
+    for (const [tage, text] of [[7, '1 Woche'], [30, '1 Monat'], [180, '6 Monate']]) {
+      const x = el('button', 'leise', text);
+      x.onclick = () => aktion(p, {aktion:'abo_schenken', tage}, `${p.name} ${text} studate∞ schenken?${abo && abo.aktiv ? ' Es schließt an das laufende Abo an.' : ''}`, x);
+      z.append(x);
+    }
+    if (abo && abo.aktiv && abo.quelle === 'manuell_geschenk') {
+      const x = el('button', 'gefahr', 'Geschenk entziehen');
+      x.onclick = () => aktion(p, {aktion:'abo_entziehen'}, `Geschenktes Abo von ${p.name} sofort beenden?`, x);
+      z.append(x);
+    }
+    k.append(z);
+  }
   return k;
 }
+const ABOQUELLE = {revenuecat:'bezahlt', manuell_geschenk:'geschenkt', gruender_geschenk:'Gründer', studate_konto:'Studate'};
 const SCHRITT = {name:'Name', fotos:'Fotos', uni:'Uni', interessen:'Interessen', alter:'Alter', offenFuer:'Offen für', studiengang:'Studiengang', geschlecht:'Geschlecht', semester:'Semester', bio:'Bio', ausweis:'Ausweis'};
 const WERT = {m:'Männer', w:'Frauen', d:'Divers', '?':'unbekannt', de:'Deutsch', en:'Englisch', tr:'Türkisch', es:'Spanisch', fr:'Französisch', it:'Italienisch', pt:'Portugiesisch', pl:'Polnisch', nl:'Niederländisch'};
 function zahlenAnsicht(z) {
